@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <RootNamespace>AccC3DMetadata</RootNamespace>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFrameworks>net8.0-windows;net10.0-windows</TargetFrameworks>
     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
     <Platforms>AnyCPU;x64</Platforms>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
@@ -87,8 +87,8 @@
     <BundleContentsDir>$(MSBuildProjectDirectory)\AccC3DMetadata.bundle\Contents</BundleContentsDir>
   </PropertyGroup>
 
-  <Target Name="PopulateBundleContents" AfterTargets="Build">
-    <MakeDir Directories="$(BundleContentsDir)" />
+  <Target Name="PopulateBundleContents" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
+    <MakeDir Directories="$(BundleContentsDir)\$(TargetFramework)" />
     <ItemGroup>
       <_BundleDlls Include="$(OutputPath)*.dll" />
       <_BundleDeps Include="$(OutputPath)*.deps.json" />
@@ -96,10 +96,10 @@
     </ItemGroup>
     <Copy
       SourceFiles="@(_BundleFiles)"
-      DestinationFolder="$(BundleContentsDir)"
+      DestinationFolder="$(BundleContentsDir)\$(TargetFramework)"
       SkipUnchangedFiles="true"
     />
-    <Message Text="Bundle updated → $(BundleContentsDir)" Importance="high" />
+    <Message Text="Bundle updated → $(BundleContentsDir)\$(TargetFramework)" Importance="high" />
   </Target>
 
   <!--
@@ -122,11 +122,11 @@
     </ItemGroup>
     <Copy
       SourceFiles="@(_InstalledBundleFiles)"
-      DestinationFolder="$(InstalledBundleDir)\Contents"
+      DestinationFolder="$(InstalledBundleDir)\Contents\$(TargetFramework)"
       SkipUnchangedFiles="true"
     />
     <Message
-      Text="Installed AutoCAD bundle refreshed → $(InstalledBundleDir)\Contents"
+      Text="Installed AutoCAD bundle refreshed → $(InstalledBundleDir)\Contents\$(TargetFramework)"
       Importance="high"
     />
   </Target>
