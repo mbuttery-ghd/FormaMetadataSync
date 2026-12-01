@@ -1,0 +1,38 @@
+<?define ProductName = "AccC3DMetadata" ?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="$(var.ProductName)"
+    Language="1033"
+    Version="$(var.BundleVersion)"
+    Manufacturer="Autonomation"
+    UpgradeCode="c83ab1d5-5ed8-43ff-be2d-debfd6a6a28c"
+    InstallerVersion="500"
+    Scope="perUser">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="ProductFeature" Title="$(var.ProductName)" Level="1">
+      <ComponentGroupRef Id="BundleFiles" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <StandardDirectory Id="AppDataFolder">
+      <Directory Id="AutodeskFolder" Name="Autodesk">
+        <Directory Id="ApplicationPluginsFolder" Name="ApplicationPlugins">
+          <Directory Id="INSTALLFOLDER" Name="AccC3DMetadata.bundle" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup
+      Id="BundleFiles"
+      Directory="INSTALLFOLDER"
+      Source="$(var.BundleSourceDir)">
+      <Files Include="**" />
+    </ComponentGroup>
+  </Fragment>
+</Wix>

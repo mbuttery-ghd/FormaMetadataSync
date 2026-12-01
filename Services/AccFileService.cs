@@ -963,16 +963,12 @@ namespace AccC3DMetadata.Services
                 $"{DataManagementBase}/projects/{projectId}/storage"
             )
             {
-                Content = new StringContent(
-                    JsonSerializer.Serialize(body),
-                    Encoding.UTF8,
-                    "application/vnd.api+json"
-                ),
+                Content = CreateJsonApiContent(body),
             };
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
             var response = await _http.SendAsync(request).ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
+            EnsureUploadSuccess(response, "creating the storage location");
 
             using var doc = JsonDocument.Parse(
                 await response.Content.ReadAsStringAsync().ConfigureAwait(false)
@@ -1001,7 +997,7 @@ namespace AccC3DMetadata.Services
             );
 
             var signResponse = await _http.SendAsync(signRequest).ConfigureAwait(false);
-            signResponse.EnsureSuccessStatusCode();
+            EnsureUploadSuccess(signResponse, "requesting the upload URL");
 
             using var signDoc = JsonDocument.Parse(
                 await signResponse.Content.ReadAsStringAsync().ConfigureAwait(false)
@@ -1015,7 +1011,7 @@ namespace AccC3DMetadata.Services
                 Content = new ByteArrayContent(content),
             };
             var putResponse = await _http.SendAsync(putRequest).ConfigureAwait(false);
-            putResponse.EnsureSuccessStatusCode();
+            EnsureUploadSuccess(putResponse, "uploading the file");
 
             var completeRequest = new HttpRequestMessage(
                 HttpMethod.Post,
@@ -1034,7 +1030,7 @@ namespace AccC3DMetadata.Services
             );
 
             var completeResponse = await _http.SendAsync(completeRequest).ConfigureAwait(false);
-            completeResponse.EnsureSuccessStatusCode();
+            EnsureUploadSuccess(completeResponse, "finalising the upload");
         }
 
         /// <summary>
@@ -1128,16 +1124,12 @@ namespace AccC3DMetadata.Services
                 $"{DataManagementBase}/projects/{projectId}/items"
             )
             {
-                Content = new StringContent(
-                    JsonSerializer.Serialize(body),
-                    Encoding.UTF8,
-                    "application/vnd.api+json"
-                ),
+                Content = CreateJsonApiContent(body),
             };
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
             var response = await _http.SendAsync(request).ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
+            EnsureUploadSuccess(response, "creating the file");
         }
 
         /// <summary>Creates a new version of an existing ACC item from a storage URN.</summary>
@@ -1173,16 +1165,29 @@ namespace AccC3DMetadata.Services
                 $"{DataManagementBase}/projects/{projectId}/versions"
             )
             {
-                Content = new StringContent(
-                    JsonSerializer.Serialize(body),
-                    Encoding.UTF8,
-                    "application/vnd.api+json"
-                ),
+                Content = CreateJsonApiContent(body),
             };
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
             var response = await _http.SendAsync(request).ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
+            EnsureUploadSuccess(response, "creating the file version");
+        }
+
+        private static HttpContent CreateJsonApiContent(object body)
+        {
+            var content = new ByteArrayContent(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(body)));
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/vnd.api+json");
+            return content;
+        }
+
+        private static void EnsureUploadSuccess(HttpResponseMessage response, string stage)
+        {
+            if (!response.IsSuccessStatusCode)
+                throw new HttpRequestException(
+                    $"Failed while {stage}: {(int)response.StatusCode} ({response.ReasonPhrase}).",
+                    null,
+                    response.StatusCode
+                );
         }
 
         /// <summary>

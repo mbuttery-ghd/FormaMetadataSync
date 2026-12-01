@@ -1,0 +1,66 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <InstallerVersionFile Condition="'$(InstallerVersionFile)' == ''">$(MSBuildProjectDirectory)\InstallerVersion.txt</InstallerVersionFile>
+    <PreviousBundleVersion>$([System.IO.File]::ReadAllText('$(InstallerVersionFile)').Trim())</PreviousBundleVersion>
+    <BundleVersion>$([System.Version]::Parse('$(PreviousBundleVersion)').Major).$([System.Version]::Parse('$(PreviousBundleVersion)').Minor).$([MSBuild]::Add($([System.Version]::Parse('$(PreviousBundleVersion)').Build), 1))</BundleVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <OutputName>AccC3DMetadata Setup $(BundleVersion)</OutputName>
+    <OutputType>Package</OutputType>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <SuppressIces>ICE38;ICE64;ICE91</SuppressIces>
+    <OutputPath>$(MSBuildProjectDirectory)\..\release\</OutputPath>
+    <ReleaseBundleDir>$(MSBuildProjectDirectory)\..\release\AccC3DMetadata.bundle\</ReleaseBundleDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);BundleVersion=$(BundleVersion);BundleSourceDir=$(ReleaseBundleDir)</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="$(InstallerVersionFile)" />
+    <ProjectReference Include="..\AccC3DMetadata.csproj" ReferenceOutputAssembly="false" BuildReference="false" />
+  </ItemGroup>
+
+  <Target Name="IncrementInstallerVersion" BeforeTargets="CoreCompile" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="$([System.Version]::Parse('$(PreviousBundleVersion)').Revision) != -1 Or $([System.Version]::Parse('$(PreviousBundleVersion)').Build) &lt; 0 Or $([System.Version]::Parse('$(PreviousBundleVersion)').Major) &gt; 255 Or $([System.Version]::Parse('$(PreviousBundleVersion)').Minor) &gt; 255 Or $([System.Version]::Parse('$(PreviousBundleVersion)').Build) &gt;= 65535" Text="InstallerVersion.txt must contain a three-part MSI version with major and minor at most 255 and build less than 65535." />
+    <WriteLinesToFile File="$(InstallerVersionFile)" Lines="$(BundleVersion)" Overwrite="true" />
+    <Message Text="Installer version: $(BundleVersion)" Importance="high" />
+  </Target>
+
+  <!-- Generate the bundle manifest from the source before harvesting. -->
+  <Target Name="CopyPackageContents" BeforeTargets="BeforeBuild">
+    <Copy SourceFiles="PackageContents.xml" DestinationFolder="$(ReleaseBundleDir)" />
+    <XmlPoke XmlInputPath="$(ReleaseBundleDir)PackageContents.xml" Query="/ApplicationPackage/@AppVersion" Value="$(BundleVersion)" />
+    <XmlPoke XmlInputPath="$(ReleaseBundleDir)PackageContents.xml" Query="/ApplicationPackage/Components/ComponentEntry/@Version" Value="$(BundleVersion)" />
+  </Target>
+
+  <!-- Build both AutoCAD bundle targets so release\AccC3DMetadata.bundle is complete before harvesting. -->
+  <Target Name="BuildPluginBundle" BeforeTargets="BeforeBuild">
+    <MSBuild Projects="..\AccC3DMetadata.csproj" Targets="Build" Properties="TargetFramework=net8.0-windows;Configuration=$(Configuration)" />
+    <MSBuild Projects="..\AccC3DMetadata.csproj" Targets="Build" Properties="TargetFramework=net10.0-windows;Configuration=$(Configuration)" />
+  </Target>
+
+  <Target Name="ZipInstaller" AfterTargets="SignInstaller">
+    <Exec
+      Command="powershell -NoProfile -Command &quot;Remove-Item -LiteralPath '$(OutputPath)$(OutputName).zip' -ErrorAction SilentlyContinue; Compress-Archive -LiteralPath '$(TargetPath)' -DestinationPath '$(OutputPath)$(OutputName).zip' -ErrorAction Stop&quot;"
+    />
+    <Message
+      Text="Created $(OutputPath)$(OutputName).zip"
+      Importance="high"
+    />
+  </Target>
+
+  <Target Name="SignInstaller" AfterTargets="Build">
+    <Exec
+      Command="powershell -NoProfile -Command &quot;$ErrorActionPreference = 'Stop'; $store = [System.Security.Cryptography.X509Certificates.X509Store]::new('My', 'CurrentUser'); try { $store.Open('ReadOnly'); $cert = $store.Certificates | Where-Object { $eku = $_.Extensions | Where-Object { $_.Oid.Value -eq '2.5.29.37' }; $_.Subject -like '*Autonomation Pty Ltd*' -and $_.HasPrivateKey -and $_.NotBefore -le (Get-Date) -and $_.NotAfter -gt (Get-Date) -and (-not $eku -or $eku.EnhancedKeyUsages.Value -contains '1.3.6.1.5.5.7.3.3') } | Select-Object -First 1; if ($cert) { $cert.Thumbprint } } finally { $store.Close() }&quot;"
+      ConsoleToMSBuild="true"
+    >
+      <Output TaskParameter="ConsoleOutput" ItemName="_SigningCertificate" />
+    </Exec>
+    <Exec Command="&quot;C:\Program Files (x86)\Microsoft SDKs\ClickOnce\SignTool\signtool.exe&quot; sign /fd SHA256 /s My /sha1 @(_SigningCertificate) /t http://timestamp.digicert.com &quot;$(TargetPath)&quot;" Condition="'@(_SigningCertificate)' != ''" />
+    <Message Text="Installer signed." Importance="high" Condition="'@(_SigningCertificate)' != ''" />
+    <Message Text="Installer is unsigned: no valid Autonomation code-signing certificate found." Importance="high" Condition="'@(_SigningCertificate)' == ''" />
+  </Target>
+</Project>

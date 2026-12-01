@@ -4,12 +4,13 @@
     <RootNamespace>AccC3DMetadata</RootNamespace>
     <TargetFrameworks>net8.0-windows;net10.0-windows</TargetFrameworks>
     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
-    <Platforms>AnyCPU;x64</Platforms>
+    <Platforms>x64</Platforms>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <PropertyGroup>
     <AcadDir>$(AcadDir)</AcadDir>
+    <AcadDir Condition="'$(AcadDir)' == '' and '$(TargetFramework)' == 'net10.0-windows'">C:\Program Files\Autodesk\AutoCAD 2027\</AcadDir>
     <AcadDir Condition="'$(AcadDir)' == ''">C:\Program Files\Autodesk\AutoCAD 2025\</AcadDir>
     <ArxMgdPath>$(AcadDir)</ArxMgdPath>
     <OMFMgdPath>$(AcadDir)ACA\</OMFMgdPath>
@@ -27,6 +28,13 @@
     <PackageReference Include="Autodesk.Authentication" Version="2.0.0" />
     <PackageReference Include="Autodesk.DataManagement" Version="2.0.0" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.0" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="AcDbMgd">
@@ -78,13 +86,13 @@
   </ItemDefinitionGroup>
 
   <!--
-    Post-build: populate AccC3DMetadata.bundle/Contents/ with the plugin DLL and all
+    Post-build: populate release/AccC3DMetadata.bundle/Contents/<TFM>/ with the plugin DLL and all
     NuGet runtime dependencies. AutoCAD assemblies are excluded from the build output
     (Private=False) so they are never copied here. PDB debug symbols are also excluded.
     The PackageContents.xml manifest already lives in the bundle root and is not touched.
   -->
   <PropertyGroup>
-    <BundleContentsDir>$(MSBuildProjectDirectory)\AccC3DMetadata.bundle\Contents</BundleContentsDir>
+    <BundleContentsDir>$(MSBuildProjectDirectory)\release\AccC3DMetadata.bundle\Contents</BundleContentsDir>
   </PropertyGroup>
 
   <Target Name="PopulateBundleContents" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
