@@ -78,7 +78,7 @@ The plugin authenticates users via Autodesk Platform Services (APS) OAuth. **Eac
 
 1. Sign in to the [APS Developer Portal](https://aps.autodesk.com/) with an Autodesk account (this can be your personal or organisation account — it does not need Forma access itself).
 2. Click **Create Application**.
-3. Fill in a name and description for your organisation (e.g. *"Acme Corp — ACC Sync"*).
+3. Fill in a name and description for your organisation (e.g. *"Acme Corp — Forma Sync"*).
 4. Under **Application type**, select **Desktop, Mobile, CLI** — this is the only type that supports the PKCE flow used by the plugin. Server-side types require a client secret, which is unsuitable for a locally installed tool.
 5. Under **Callback URL**, add exactly:
 
@@ -480,7 +480,7 @@ The token does not have the required scopes, or the authenticated user does not 
 AutoCAD may be blocking `Process.Start`. Try running AutoCAD as administrator once to complete the first authentication.
 
 **`UNABLE TO OBTAIN CLIENT ID`**  
-The APS Client ID has not been configured. Click **Settings** on the ACC Sync ribbon tab and paste your Client ID. Alternatively, create a file named `accsync.clientid` in the plugin DLL directory as described in [Section 3](#3-aps-application-setup).
+The APS Client ID has not been configured. Click **Settings** on the Forma Sync ribbon tab and paste your Client ID. Alternatively, create a file named `accsync.clientid` in the plugin DLL directory as described in [Section 3](#3-aps-application-setup).
 
 ---
 

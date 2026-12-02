@@ -70,7 +70,7 @@ namespace AccC3DMetadata.UI
             _existingConfig = existingConfig;
             _saveAsync = saveAsync;
 
-            Title = "ACC Sync — Config Editor";
+            Title = "Forma Sync — Config Editor";
             Width = 820;
             MinHeight = 420;
             MaxHeight = 700;

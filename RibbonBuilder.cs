@@ -25,7 +25,7 @@ namespace AccC3DMetadata
             if (existing != null)
                 ribbon.Tabs.Remove(existing);
 
-            var tab = new RibbonTab { Title = "ACC Sync", Id = TabId };
+            var tab = new RibbonTab { Title = "Forma Sync", Id = TabId };
 
             // ── Sync operations panel ─────────────────────────────────────────────────
             var syncPanelSrc = new RibbonPanelSource { Title = "Autodesk Forma" };

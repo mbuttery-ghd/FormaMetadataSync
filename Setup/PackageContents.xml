@@ -1,28 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ApplicationPackage SchemaVersion="1.0" AppVersion="0.1.0.0"
-    ProductCode="{8B4F2C1D-9E3A-4B67-A8F2-1C5D9E7B3F2A}"
-    Name="AccC3DMetadata"
-    Description="Synchronises custom file attributes between Autodesk Construction Cloud and Civil 3D drawings.">
-
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AppVersion="0.1.0.0"
+  ProductCode="{8B4F2C1D-9E3A-4B67-A8F2-1C5D9E7B3F2A}"
+  Name="AccC3DMetadata"
+  Description="Synchronises custom file attributes between Autodesk Construction Cloud and Civil 3D drawings."
+>
   <CompanyDetails Name="AccSync" />
 
   <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" />
 
   <Components>
     <!-- AutoCAD 2025 / 2026 (.NET 8) -->
-    <ComponentEntry AppName="AccC3DMetadata" Version="0.1.0.0"
-        ModuleName="./Contents/net8.0-windows/AccC3DMetadata.dll"
-        AppDescription="ACC Sync ribbon and commands for Civil 3D"
-        LoadOnAutoCADStartup="True">
+    <ComponentEntry
+      AppName="AccC3DMetadata"
+      Version="0.1.0.0"
+      ModuleName="./Contents/net8.0-windows/AccC3DMetadata.dll"
+      AppDescription="Forma Sync ribbon and commands for Civil 3D"
+      LoadOnAutoCADStartup="True"
+    >
       <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R25.1" />
     </ComponentEntry>
     <!-- AutoCAD 2027+ (.NET 10) -->
-    <ComponentEntry AppName="AccC3DMetadata" Version="0.1.0.0"
-        ModuleName="./Contents/net10.0-windows/AccC3DMetadata.dll"
-        AppDescription="ACC Sync ribbon and commands for Civil 3D"
-        LoadOnAutoCADStartup="True">
+    <ComponentEntry
+      AppName="AccC3DMetadata"
+      Version="0.1.0.0"
+      ModuleName="./Contents/net10.0-windows/AccC3DMetadata.dll"
+      AppDescription="Forma Sync ribbon and commands for Civil 3D"
+      LoadOnAutoCADStartup="True"
+    >
       <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R26.0" />
     </ComponentEntry>
   </Components>
-
 </ApplicationPackage>

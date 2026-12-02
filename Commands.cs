@@ -12,7 +12,7 @@ using Autodesk.AutoCAD.Runtime;
 namespace AccC3DMetadata
 {
     /// <summary>
-    /// Registers the ACC Sync typed commands with AutoCAD.
+    /// Registers the Forma Sync typed commands with AutoCAD.
     /// Each sync command is <see cref="CommandFlags.Modal"/> so AutoCAD blocks other input
     /// while the sync operation is in progress.
     /// </summary>

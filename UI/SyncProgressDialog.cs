@@ -14,13 +14,19 @@ namespace AccC3DMetadata.UI
     {
         private readonly TextBlock _statusText;
 
-        private static readonly SolidColorBrush AccBlue = Freeze(new SolidColorBrush(Color.FromRgb(0, 120, 212)));
-        private static readonly SolidColorBrush TextDark = Freeze(new SolidColorBrush(Color.FromRgb(50, 49, 48)));
-        private static readonly SolidColorBrush TextMuted = Freeze(new SolidColorBrush(Color.FromRgb(96, 94, 92)));
+        private static readonly SolidColorBrush AccBlue = Freeze(
+            new SolidColorBrush(Color.FromRgb(0, 120, 212))
+        );
+        private static readonly SolidColorBrush TextDark = Freeze(
+            new SolidColorBrush(Color.FromRgb(50, 49, 48))
+        );
+        private static readonly SolidColorBrush TextMuted = Freeze(
+            new SolidColorBrush(Color.FromRgb(96, 94, 92))
+        );
 
         public SyncProgressDialog(string operationTitle)
         {
-            Title = "ACC Sync";
+            Title = "Forma Sync";
             Width = 400;
             SizeToContent = SizeToContent.Height;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -32,18 +38,14 @@ namespace AccC3DMetadata.UI
             root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
             // Blue header bar
-            var header = new Border
-            {
-                Background = AccBlue,
-                Padding = new Thickness(16, 0, 16, 0)
-            };
+            var header = new Border { Background = AccBlue, Padding = new Thickness(16, 0, 16, 0) };
             var headerText = new TextBlock
             {
                 Text = operationTitle,
                 Foreground = Brushes.White,
                 FontSize = 14,
                 FontWeight = FontWeights.SemiBold,
-                VerticalAlignment = VerticalAlignment.Center
+                VerticalAlignment = VerticalAlignment.Center,
             };
             header.Child = headerText;
             Grid.SetRow(header, 0);
@@ -57,7 +59,7 @@ namespace AccC3DMetadata.UI
                 Foreground = TextDark,
                 FontSize = 12,
                 TextWrapping = TextWrapping.Wrap,
-                Margin = new Thickness(0, 0, 0, 10)
+                Margin = new Thickness(0, 0, 0, 10),
             };
 
             var progressBar = new ProgressBar
@@ -66,7 +68,7 @@ namespace AccC3DMetadata.UI
                 Height = 4,
                 Foreground = AccBlue,
                 Background = Freeze(new SolidColorBrush(Color.FromRgb(225, 223, 221))),
-                BorderThickness = new Thickness(0)
+                BorderThickness = new Thickness(0),
             };
 
             body.Children.Add(_statusText);
@@ -81,7 +83,8 @@ namespace AccC3DMetadata.UI
         /// <summary>Updates the status message shown below the progress bar.</summary>
         public void UpdateStatus(string message) => _statusText.Text = message;
 
-        private static T Freeze<T>(T freezable) where T : System.Windows.Freezable
+        private static T Freeze<T>(T freezable)
+            where T : System.Windows.Freezable
         {
             freezable.Freeze();
             return freezable;
