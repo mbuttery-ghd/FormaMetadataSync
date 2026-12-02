@@ -6,7 +6,7 @@
   Name="AccC3DMetadata"
   Description="Synchronises custom file attributes between Autodesk Construction Cloud and Civil 3D drawings."
 >
-  <CompanyDetails Name="AccSync" />
+  <CompanyDetails Name="FormaSync" />
 
   <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" />
 
