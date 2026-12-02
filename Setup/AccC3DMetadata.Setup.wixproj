@@ -1,5 +1,6 @@
 <Project Sdk="WixToolset.Sdk/5.0.2">
   <PropertyGroup>
+    <!-- Pass /p:BundleVersion=x.y.z to pin the version instead of incrementing it (CI uses the release tag). -->
     <InstallerVersionFile Condition="'$(InstallerVersionFile)' == ''">$(MSBuildProjectDirectory)\InstallerVersion.txt</InstallerVersionFile>
     <PreviousBundleVersion>$([System.IO.File]::ReadAllText('$(InstallerVersionFile)').Trim())</PreviousBundleVersion>
     <BundleVersion>$([System.Version]::Parse('$(PreviousBundleVersion)').Major).$([System.Version]::Parse('$(PreviousBundleVersion)').Minor).$([MSBuild]::Add($([System.Version]::Parse('$(PreviousBundleVersion)').Build), 1))</BundleVersion>
@@ -54,13 +55,13 @@
 
   <Target Name="SignInstaller" AfterTargets="Build">
     <Exec
-      Command="powershell -NoProfile -Command &quot;$ErrorActionPreference = 'Stop'; $store = [System.Security.Cryptography.X509Certificates.X509Store]::new('My', 'CurrentUser'); try { $store.Open('ReadOnly'); $cert = $store.Certificates | Where-Object { $eku = $_.Extensions | Where-Object { $_.Oid.Value -eq '2.5.29.37' }; $_.Subject -like '*Autonomation Pty Ltd*' -and $_.HasPrivateKey -and $_.NotBefore -le (Get-Date) -and $_.NotAfter -gt (Get-Date) -and (-not $eku -or $eku.EnhancedKeyUsages.Value -contains '1.3.6.1.5.5.7.3.3') } | Select-Object -First 1; if ($cert) { $cert.Thumbprint } } finally { $store.Close() }&quot;"
+      Command="powershell -NoProfile -Command &quot;$ErrorActionPreference = 'Stop'; $store = [System.Security.Cryptography.X509Certificates.X509Store]::new('My', 'CurrentUser'); try { $store.Open('ReadOnly'); $cert = $store.Certificates | Where-Object { $eku = $_.Extensions | Where-Object { $_.Oid.Value -eq '2.5.29.37' }; $_.Subject -like '*GHD Pty Ltd*' -and $_.HasPrivateKey -and $_.NotBefore -le (Get-Date) -and $_.NotAfter -gt (Get-Date) -and (-not $eku -or $eku.EnhancedKeyUsages.Value -contains '1.3.6.1.5.5.7.3.3') } | Select-Object -First 1; if ($cert) { $cert.Thumbprint } } finally { $store.Close() }&quot;"
       ConsoleToMSBuild="true"
     >
       <Output TaskParameter="ConsoleOutput" ItemName="_SigningCertificate" />
     </Exec>
     <Exec Command="&quot;C:\Program Files (x86)\Microsoft SDKs\ClickOnce\SignTool\signtool.exe&quot; sign /fd SHA256 /s My /sha1 @(_SigningCertificate) /t http://timestamp.digicert.com &quot;$(TargetPath)&quot;" Condition="'@(_SigningCertificate)' != ''" />
     <Message Text="Installer signed." Importance="high" Condition="'@(_SigningCertificate)' != ''" />
-    <Message Text="Installer is unsigned: no valid Autonomation code-signing certificate found." Importance="high" Condition="'@(_SigningCertificate)' == ''" />
+    <Message Text="Installer is unsigned: no valid GHD code-signing certificate found." Importance="high" Condition="'@(_SigningCertificate)' == ''" />
   </Target>
 </Project>

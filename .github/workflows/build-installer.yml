@@ -1,0 +1,55 @@
+name: Build installer
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-installer
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up .NET SDKs
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Resolve version from tag
+        id: version
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Tag '$env:TAG' is not in vX.Y.Z form." }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Build installer
+        run: dotnet build Setup\AccC3DMetadata.Setup.wixproj -c Release -p:BundleVersion=${{ steps.version.outputs.version }}
+
+      - name: Commit release outputs
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release Setup/InstallerVersion.txt
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { Write-Host "No release changes to commit."; exit 0 }
+          $message = "Release $env:VERSION [skip ci]`n`nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+          git commit -m $message
+          git push origin HEAD:refs/heads/main

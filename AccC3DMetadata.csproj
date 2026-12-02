@@ -9,27 +9,26 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <PropertyGroup>
-    <AcadDir>$(AcadDir)</AcadDir>
-    <AcadDir Condition="'$(AcadDir)' == '' and '$(TargetFramework)' == 'net10.0-windows'">C:\Program Files\Autodesk\AutoCAD 2027\</AcadDir>
-    <AcadDir Condition="'$(AcadDir)' == ''">C:\Program Files\Autodesk\AutoCAD 2025\</AcadDir>
-    <ArxMgdPath>$(AcadDir)</ArxMgdPath>
-    <OMFMgdPath>$(AcadDir)ACA\</OMFMgdPath>
-    <AeccMgdPath>$(AcadDir)C3D\</AeccMgdPath>
-    <AssemblySearchPaths>$(AcadDir);$(OMFMgdPath);$(AeccMgdPath);$(AssemblySearchPaths)</AssemblySearchPaths>
-    <DesktopConnectorDir>$(DesktopConnectorDir)</DesktopConnectorDir>
-    <DesktopConnectorDir Condition="'$(DesktopConnectorDir)' == ''"
-      >C:\Program Files\Autodesk\Desktop Connector\</DesktopConnectorDir
-    >
-  </PropertyGroup>
-  <PropertyGroup>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Autodesk.Authentication" Version="2.0.0" />
     <PackageReference Include="Autodesk.DataManagement" Version="2.0.0" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
+    <PackageReference Include="LiteDB" Version="5.0.17" />
+  </ItemGroup>
+  <!-- AutoCAD and Civil 3D API assemblies come from NuGet, so builds need no local AutoCAD install. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <PackageReference Include="AutoCAD.NET" Version="25.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="AutoCAD.NET.Core" Version="25.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="AutoCAD.NET.Model" Version="25.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Civil3D.NET" Version="13.8.1516" ExcludeAssets="runtime" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
+    <PackageReference Include="AutoCAD.NET" Version="26.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="AutoCAD.NET.Core" Version="26.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="AutoCAD.NET.Model" Version="26.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Civil3D.NET" Version="13.9.628" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
@@ -37,43 +36,17 @@
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.0" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Include="AcDbMgd">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="accoremgd">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="AcMgd">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="AeccDbMgd">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="AecBaseMgd">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="AeccPressurePipesMgd">
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="AecPropDataMgd">
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="AcDbMgdBrep">
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="AdWindows">
-      <HintPath>$(AcadDir)AdWindows.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <!-- Used by the config editor to read Desktop Connector's local LiteDB property cache
-             and query its public API for hub/project/folder identifiers without a network call. -->
-    <Reference Include="LiteDB">
-      <HintPath>$(DesktopConnectorDir)LiteDB.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
+    <!--
+      Desktop Connector API DLLs are vendored in lib\DesktopConnector so the build can compile without a local
+      install. Private=False keeps them out of the output and bundle; the plugin uses the installed Desktop Connector at runtime.
+    -->
     <Reference Include="Autodesk.DesktopConnector.API.Public">
-      <HintPath>$(DesktopConnectorDir)Autodesk.DesktopConnector.API.Public.dll</HintPath>
-      <Private>True</Private>
+      <HintPath>$(MSBuildThisFileDirectory)lib\DesktopConnector\Autodesk.DesktopConnector.API.Public.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Autodesk.DesktopConnector.API">
+      <HintPath>$(MSBuildThisFileDirectory)lib\DesktopConnector\Autodesk.DesktopConnector.API.dll</HintPath>
+      <Private>False</Private>
     </Reference>
   </ItemGroup>
   <ItemGroup Condition=" '$(UsingMicrosoftNETSdk)' == 'true' or '$(CLRSupport)' == 'NetCore' ">
@@ -108,34 +81,5 @@
       SkipUnchangedFiles="true"
     />
     <Message Text="Bundle updated → $(BundleContentsDir)\$(TargetFramework)" Importance="high" />
-  </Target>
-
-  <!--
-    If this bundle is already installed (copied) under the current user's AutoCAD
-    ApplicationPlugins folder for autoload, keep that copy in sync too — otherwise
-    debug sessions would silently run against a stale build.
-  -->
-  <PropertyGroup>
-    <InstalledBundleDir>$(APPDATA)\Autodesk\ApplicationPlugins\AccC3DMetadata.bundle</InstalledBundleDir>
-  </PropertyGroup>
-
-  <Target
-    Name="DeployToInstalledBundle"
-    AfterTargets="PopulateBundleContents"
-    Condition="Exists('$(InstalledBundleDir)')"
-  >
-    <ItemGroup>
-      <_InstalledBundleFiles Include="$(OutputPath)*.dll" />
-      <_InstalledBundleFiles Include="$(OutputPath)*.deps.json" />
-    </ItemGroup>
-    <Copy
-      SourceFiles="@(_InstalledBundleFiles)"
-      DestinationFolder="$(InstalledBundleDir)\Contents\$(TargetFramework)"
-      SkipUnchangedFiles="true"
-    />
-    <Message
-      Text="Installed AutoCAD bundle refreshed → $(InstalledBundleDir)\Contents\$(TargetFramework)"
-      Importance="high"
-    />
   </Target>
 </Project>

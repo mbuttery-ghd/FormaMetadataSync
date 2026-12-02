@@ -499,13 +499,14 @@ After a successful build, the `AccC3DMetadata.bundle\Contents\` folder in the re
 To test, copy or symlink `AccC3DMetadata.bundle` to `%APPDATA%\Autodesk\ApplicationPlugins\` and launch Civil 3D, or use the **C3D 2025** launch profile in `launchSettings.json` to start Civil 3D with the debugger attached.
 
 To build the installer, run `dotnet build .\Setup\AccC3DMetadata.Setup.wixproj -c Release`.
-The installer build requires Civil 3D 2025 and 2027 assemblies at their default installation paths;
-the .NET 8 and .NET 10 plugin targets use the 2025 and 2027 assemblies respectively.
-The installer is signed when a valid Autonomation code-signing certificate is available in the
+Plugin compilation uses AutoCAD and Civil 3D API assemblies from NuGet, so a local AutoCAD or Civil 3D install is not needed to build.
+The build does require the Desktop Connector to be installed, because the vendored API DLLs in `lib\DesktopConnector` are referenced but not copied into the bundle.
+The installer is signed when a valid GHD code-signing certificate is available in the
 current user's certificate store; otherwise the build explicitly reports that it is unsigned.
-Each installer build increments the third component of the version in `Setup\InstallerVersion.txt`,
+Each local installer build increments the third component of the version in `Setup\InstallerVersion.txt`,
 including builds that subsequently fail. It also writes that version to the application package
 and component entries in the generated bundle manifest. Commit the version file with releases so later builds continue
 from the latest version. Coordinate builds across checkouts: the tracked counter is not a shared
 atomic counter, and concurrent or uncommitted builds can reuse a version. Windows Installer uses
 the first three version components for upgrades.
+Pass `/p:BundleVersion=x.y.z` to pin the version instead of incrementing it. The GitHub Actions workflow does this from the release tag.
