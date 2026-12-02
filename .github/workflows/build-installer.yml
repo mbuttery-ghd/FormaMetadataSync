@@ -59,5 +59,8 @@ jobs:
           $branch = $target -replace '^origin/', ''
           $message = "Release $env:VERSION [skip ci]`n`nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
           git commit -m $message
+          git fetch origin $branch
+          git rebase -X theirs "origin/$branch"
+          if ($LASTEXITCODE -ne 0) { throw "Could not rebase the release commit onto origin/$branch" }
           Write-Host "Pushing release commit to $branch"
           git push origin "HEAD:refs/heads/$branch"
