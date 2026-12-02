@@ -33,8 +33,7 @@
         "runtime": {
           "lib/net8.0/Autodesk.Authentication.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0",
-            "localPath": "Autodesk.Authentication.dll"
+            "fileVersion": "1.0.0.0"
           }
         }
       },
@@ -45,8 +44,7 @@
         "runtime": {
           "lib/net8.0/Autodesk.DataManagement.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0",
-            "localPath": "Autodesk.DataManagement.dll"
+            "fileVersion": "1.0.0.0"
           }
         }
       },
@@ -64,8 +62,7 @@
         "runtime": {
           "lib/net8.0/Autodesk.Forge.Core.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0",
-            "localPath": "Autodesk.Forge.Core.dll"
+            "fileVersion": "1.0.0.0"
           }
         }
       },
@@ -76,8 +73,7 @@
         "runtime": {
           "lib/net8.0/Autodesk.Sdk.Manager.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0",
-            "localPath": "Autodesk.Sdk.Manager.dll"
+            "fileVersion": "1.0.0.0"
           }
         }
       },
@@ -85,8 +81,7 @@
         "runtime": {
           "lib/netstandard2.0/LiteDB.dll": {
             "assemblyVersion": "5.0.17.0",
-            "fileVersion": "5.0.17.0",
-            "localPath": "LiteDB.dll"
+            "fileVersion": "5.0.17.0"
           }
         }
       },
@@ -98,8 +93,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Configuration.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -110,8 +104,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.Abstractions.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Configuration.Abstractions.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -123,8 +116,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.Binder.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Configuration.Binder.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -136,8 +128,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.EnvironmentVariables.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Configuration.EnvironmentVariables.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -152,8 +143,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.FileExtensions.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Configuration.FileExtensions.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -167,8 +157,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.Json.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Configuration.Json.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -179,8 +168,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyInjection.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.DependencyInjection.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -188,8 +176,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -202,8 +189,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Diagnostics.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Diagnostics.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -215,8 +201,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Diagnostics.Abstractions.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Diagnostics.Abstractions.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -227,8 +212,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.FileProviders.Abstractions.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.FileProviders.Abstractions.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -241,8 +225,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.FileProviders.Physical.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.FileProviders.Physical.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -250,8 +233,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.FileSystemGlobbing.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.FileSystemGlobbing.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -267,8 +249,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Http.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Http.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -281,8 +262,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Logging.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Logging.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -293,8 +273,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Logging.Abstractions.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -306,8 +285,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Options.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Options.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -322,8 +300,7 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Options.ConfigurationExtensions.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -331,16 +308,14 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Primitives.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.25.52411",
-            "localPath": "Microsoft.Extensions.Primitives.dll"
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
       "Microsoft.Web.WebView2/1.0.4191.47": {
         "native": {
           "runtimes/win-x64/native/WebView2Loader.dll": {
-            "fileVersion": "1.0.4191.47",
-            "localPath": "WebView2Loader.dll"
+            "fileVersion": "1.0.4191.47"
           }
         }
       },
@@ -348,8 +323,7 @@
         "runtime": {
           "lib/net6.0/Newtonsoft.Json.dll": {
             "assemblyVersion": "13.0.0.0",
-            "fileVersion": "13.0.3.27908",
-            "localPath": "Newtonsoft.Json.dll"
+            "fileVersion": "13.0.3.27908"
           }
         }
       },
@@ -360,8 +334,7 @@
         "runtime": {
           "lib/net6.0/Polly.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.4.0.3442",
-            "localPath": "Polly.dll"
+            "fileVersion": "8.4.0.3442"
           }
         }
       },
@@ -369,8 +342,7 @@
         "runtime": {
           "lib/net8.0/Polly.Core.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.4.0.3442",
-            "localPath": "Polly.Core.dll"
+            "fileVersion": "8.4.0.3442"
           }
         }
       },
