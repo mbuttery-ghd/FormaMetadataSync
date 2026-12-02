@@ -50,6 +50,14 @@ jobs:
           git add release Setup/InstallerVersion.txt
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 0) { Write-Host "No release changes to commit."; exit 0 }
+          git fetch origin "+refs/heads/*:refs/remotes/origin/*"
+          $all = @(git branch -r --contains HEAD | ForEach-Object { $_.Trim() } | Where-Object { $_ -notmatch '->' })
+          $nonMain = @($all | Where-Object { $_ -ne 'origin/main' })
+          if ($nonMain.Count -eq 1) { $target = $nonMain[0] }
+          elseif ($nonMain.Count -eq 0 -and $all -contains 'origin/main') { $target = 'origin/main' }
+          else { throw "Expected one branch containing the tagged commit; found: $($all -join ', ')" }
+          $branch = $target -replace '^origin/', ''
           $message = "Release $env:VERSION [skip ci]`n`nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
           git commit -m $message
-          git push origin HEAD:refs/heads/main
+          Write-Host "Pushing release commit to $branch"
+          git push origin "HEAD:refs/heads/$branch"
